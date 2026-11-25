@@ -595,7 +595,7 @@ export default function LeadDrawer({ open, leadId, apiBase, onClose, onLeadUpdat
         projectCompletionDate: editForm.projectCompletionDate || null,
         gstApplicable: editForm.gstApplicable,
         gstRate: Number(editForm.gstRate || 18),
-        gstNumber: editForm.gstApplicable ? (editForm.gstNumber || "") : "",
+        gstNumber: editForm.gstNumber || "",
       };
 
       const res = await fetch(`${apiBase}/api/leads/${editForm._id}`, {
@@ -905,13 +905,21 @@ export default function LeadDrawer({ open, leadId, apiBase, onClose, onLeadUpdat
                   />
                 </div>
 
+                <div className="ldFormGroup">
+                  <label>GST Number</label>
+                  <input
+                    type="text" maxLength={15} placeholder="Optional, e.g. 29ABCDE1234F1Z5" style={{ textTransform: "uppercase" }}
+                    value={editForm.gstNumber || ""}
+                    onChange={e => setEditForm(p => ({ ...p, gstNumber: e.target.value.toUpperCase() }))}
+                  />
+                </div>
+
                 <div className="ldFormGroup" style={{ gridColumn: "1 / -1" }}>
                   <label>GST</label>
                   <GstPicker
                     value={editForm.value}
                     gstApplicable={editForm.gstApplicable}
                     gstRate={editForm.gstRate}
-                    gstNumber={editForm.gstNumber || ""}
                     onChange={patch => setEditForm(p => ({ ...p, ...patch }))}
                   />
                 </div>
@@ -1124,7 +1132,7 @@ function ProfileTab({ lead }) {
           <div className="ldInfoItem">
             <div className="ldLabel">GST</div>
             <div className="ldVal">
-              {lead.gstApplicable ? `${gstInfo.rate}% · ₹${gstInfo.gst.toLocaleString("en-IN")}${lead.gstNumber ? ` · GSTIN ${lead.gstNumber}` : ""}` : "Without GST"}
+              {lead.gstApplicable ? `${gstInfo.rate}% · ₹${gstInfo.gst.toLocaleString("en-IN")}` : "Without GST"}{lead.gstNumber ? ` · GSTIN ${lead.gstNumber}` : ""}
             </div>
           </div>
           {lead.gstApplicable && lead.value > 0 && (

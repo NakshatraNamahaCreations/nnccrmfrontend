@@ -337,7 +337,7 @@ export default function AllLeads() {
           projectCompletionDate: editForm.projectCompletionDate || null,
           gstApplicable:         editForm.gstApplicable,
           gstRate:               Number(editForm.gstRate || 18),
-          gstNumber:             editForm.gstApplicable ? (editForm.gstNumber || "") : "",
+          gstNumber:             editForm.gstNumber || "",
         }),
       });
       const json = await res.json();
@@ -606,6 +606,7 @@ export default function AllLeads() {
                   </div>
                   <div className="fg"><label>Priority</label><select value={editForm.priority} onChange={e => setEditForm(p => ({ ...p, priority: e.target.value }))}>{EDIT_PRIORITIES.map(x => <option key={x}>{x}</option>)}</select></div>
                   <div className="fg"><label>Total Amount Agreed (₹) {editForm.gstApplicable ? "— excl. GST" : ""}</label><input type="number" value={editForm.value} onChange={e => setEditForm(p => ({ ...p, value: e.target.value }))}/></div>
+                  <div className="fg"><label>GST Number</label><input type="text" maxLength={15} placeholder="Optional, e.g. 29ABCDE1234F1Z5" style={{ textTransform: "uppercase" }} value={editForm.gstNumber || ""} onChange={e => setEditForm(p => ({ ...p, gstNumber: e.target.value.toUpperCase() }))}/></div>
                   <div className="fg"><label>Rep</label><select value={editForm.rep} onChange={e => setEditForm(p => ({ ...p, rep: e.target.value }))}><option value="">Select Rep</option>{repOptions.filter(x => x !== "All").map(x => <option key={x}>{x}</option>)}</select></div>
                   <div className="fg full">
                     <label>GST</label>
@@ -613,7 +614,6 @@ export default function AllLeads() {
                       value={editForm.value}
                       gstApplicable={editForm.gstApplicable}
                       gstRate={editForm.gstRate}
-                      gstNumber={editForm.gstNumber || ""}
                       onChange={patch => setEditForm(p => ({ ...p, ...patch }))}
                     />
                   </div>
@@ -680,6 +680,7 @@ export default function AllLeads() {
                 </div>
                 <div className="fg"><label>Priority</label><select value={addForm.priority} onChange={e => setAddForm(p => ({ ...p, priority: e.target.value }))}>{EDIT_PRIORITIES.map(x => <option key={x}>{x}</option>)}</select></div>
                 <div className="fg"><label>Total Amount Agreed (₹) {addForm.gstApplicable ? "— excl. GST" : ""}</label><input type="number" value={addForm.value} onChange={e => setAddForm(p => ({ ...p, value: e.target.value }))}/></div>
+                <div className="fg"><label>GST Number</label><input type="text" maxLength={15} placeholder="Optional, e.g. 29ABCDE1234F1Z5" style={{ textTransform: "uppercase" }} value={addForm.gstNumber || ""} onChange={e => setAddForm(p => ({ ...p, gstNumber: e.target.value.toUpperCase() }))}/></div>
                 <div className="fg"><label>Rep</label><select value={addForm.rep} onChange={e => setAddForm(p => ({ ...p, rep: e.target.value }))}><option value="">Select Rep</option>{repOptions.filter(x => x !== "All").map(x => <option key={x}>{x}</option>)}</select></div>
                 <div className="fg full">
                   <label>GST</label>
@@ -687,7 +688,6 @@ export default function AllLeads() {
                     value={addForm.value}
                     gstApplicable={!!addForm.gstApplicable}
                     gstRate={addForm.gstRate || 18}
-                    gstNumber={addForm.gstNumber || ""}
                     onChange={patch => setAddForm(p => ({ ...p, ...patch }))}
                   />
                 </div>
