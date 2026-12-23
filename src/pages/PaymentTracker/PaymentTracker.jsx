@@ -9,7 +9,7 @@ import { calcGst } from "../../Leads/gst";
 import "./PaymentTracker.css";
 import "./ClientHistoryDrawer.css";
 
-const API_BASE = import.meta?.env?.VITE_API_BASE_URL || "http://localhost:5000";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 function auth() { const t = localStorage.getItem("nnc_token"); return t ? { Authorization: `Bearer ${t}` } : {}; }
 
 const money = (n) => {

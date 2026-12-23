@@ -13,7 +13,7 @@ import { toast } from "../../utils/toast";
 import { matchesSearch } from "../../utils/search";
 import "./UserManagement.css";
 
-const API_BASE = import.meta?.env?.VITE_API_BASE_URL || "http://localhost:5000";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 
 const ALL_MODULES = [
   { key: "dashboard",         label: "Dashboard",           section: "Overview" },

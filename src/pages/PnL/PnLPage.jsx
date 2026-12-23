@@ -9,7 +9,7 @@ import Sidebar from "../../components/Sidebar/Sidebar";
 import { toast } from "../../utils/toast";
 import "./PnLPage.css";
 
-const API_BASE = import.meta?.env?.VITE_API_BASE_URL || "http://localhost:5000";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 function auth() { const t = localStorage.getItem("nnc_token"); return t ? { Authorization: `Bearer ${t}` } : {}; }
 
 const MONTH_NAMES  = ["January","February","March","April","May","June","July","August","September","October","November","December"];

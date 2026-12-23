@@ -11,7 +11,7 @@ import LeadDrawer from "../../Leads/LeadDrawer";
 import { toast } from "../../utils/toast";
 import "./OwnerDesk.css";
 
-const API = import.meta?.env?.VITE_API_BASE_URL || "http://localhost:5000";
+const API = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 const auth = () => { const t = localStorage.getItem("nnc_token"); return t ? { Authorization: `Bearer ${t}` } : {}; };
 
 const fmtINR = n => new Intl.NumberFormat("en-IN", { style:"currency", currency:"INR", maximumFractionDigits:0 }).format(n||0);

@@ -10,7 +10,7 @@ import { PROJECT_STAGES, PROJECT_STAGE_COLOR, projectStageLabel, projectStagePat
 import { calcRemaining } from "./gst";
 import "./AllLeads.css";
 
-const API_BASE = import.meta?.env?.VITE_API_BASE_URL || "http://localhost:5000";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 
 const authHeaders = (extra = {}) => {
   const token = localStorage.getItem("nnc_token");

@@ -11,7 +11,7 @@ import { toast } from "../../utils/toast";
 import { ShimmerKpiGrid, ShimmerTable, BtnSpinner } from "../../components/ui/Shimmer";
 import "./ExpenseTracker.css";
 
-const API_BASE = import.meta?.env?.VITE_API_BASE_URL || "http://localhost:5000";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 function auth() { const t = localStorage.getItem("nnc_token"); return t ? { Authorization: `Bearer ${t}` } : {}; }
 
 const CATEGORIES = [

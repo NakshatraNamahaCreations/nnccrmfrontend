@@ -4,7 +4,7 @@ import LeadDrawer from "../Leads/LeadDrawer";
 import { matchesSearch } from "../utils/search";
 import "./PipelinePage.css";
 
-const API_BASE = import.meta?.env?.VITE_API_BASE_URL || "http://localhost:5000";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 
 const STAGES = ["Lead Capture", "Reachable", "Qualified", "Proposal", "Closed"];
 

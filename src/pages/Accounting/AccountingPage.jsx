@@ -10,7 +10,7 @@ import InvoicePreview, { OFFICES } from "./InvoicePreview";
 import { ShimmerTable, BtnSpinner } from "../../components/ui/Shimmer";
 import "./AccountingPage.css";
 
-const API = import.meta?.env?.VITE_API_BASE_URL || "http://localhost:5000";
+const API = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 function auth() { const t = localStorage.getItem("nnc_token"); return t ? { Authorization: `Bearer ${t}` } : {}; }
 
 /* ── Constants ──────────────────────────────────────────────── */

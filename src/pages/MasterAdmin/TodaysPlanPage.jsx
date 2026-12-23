@@ -9,7 +9,7 @@ import LeadDrawer from "../../Leads/LeadDrawer";
 import { toast } from "../../utils/toast";
 import "./TodaysPlanPage.css";
 
-const API = import.meta?.env?.VITE_API_BASE_URL || "http://localhost:5000";
+const API = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 function auth(extra = {}) {
   const t = localStorage.getItem("nnc_token");
   return { ...(t ? { Authorization: `Bearer ${t}` } : {}), ...extra };
