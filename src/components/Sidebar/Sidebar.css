@@ -472,3 +472,25 @@
   /* Sidebar drawer top — push brand down to clear close button */
   .sbTop { margin-top: 8px; padding-right: 40px; }
 }
+
+/* ── Collapse to icons (desktop) ───────────────────────────── */
+.sb { transition: width .2s ease, min-width .2s ease, padding .2s ease; }
+.sbToggle {
+  position: fixed; top: 50%; left: 251px; transform: translateY(-50%); z-index: 60;
+  width: 28px; height: 28px; border-radius: 50%; border: 1px solid #e5e7eb; background: #fff; color: #475569;
+  display: grid; place-items: center; cursor: pointer; padding: 0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .12); transition: left .2s ease, color .15s, border-color .15s;
+}
+.sbToggle:hover { color: #F97316; border-color: #FDBA74; }
+.sbToggle.mini { left: 62px; }
+.sb.sb-mini { width: 76px; min-width: 76px; padding: 14px 10px 12px; }
+.sb.sb-mini .sbBrandText, .sb.sb-mini .sbGroupTitle, .sb.sb-mini .sbLabel, .sb.sb-mini .sbUserInfo, .sb.sb-mini .sbLogoutBtn > span:last-child { display: none; }
+.sb.sb-mini .sbTop, .sb.sb-mini .sbBrandRow, .sb.sb-mini .sbUserCard { justify-content: center; padding-left: 0; padding-right: 0; }
+.sb.sb-mini .sbGroup { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid #f1f5f9; }
+.sb.sb-mini .sbItem { justify-content: center; position: relative; padding-left: 0; padding-right: 0; }
+.sb.sb-mini .sbBadge { position: absolute; top: 5px; right: 13px; min-width: 9px; width: 9px; height: 9px; padding: 0; font-size: 0; border: 2px solid #fff; box-sizing: content-box; }
+.sb.sb-mini .sbLogoWrap { width: 42px; height: 42px; min-width: 42px; }
+.sb.sb-mini .sbTop { padding-top: 4px; padding-bottom: 4px; }
+.sb.sb-mini .sbLogoutBtn { justify-content: center; padding-left: 0; padding-right: 0; }
+@media (max-width: 1024px) { .sbToggle { left: 231px; } .sbToggle.mini { left: 62px; } }
+@media (max-width: 768px) { .sbToggle { display: none; } }

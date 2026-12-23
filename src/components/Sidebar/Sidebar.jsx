@@ -17,6 +17,8 @@ import {
   UserCheck,
   PiggyBank,
   X,
+  ChevronLeft,
+  ChevronRight,
   Grid3X3,
   ReceiptText,
   ShieldCheck,
@@ -24,6 +26,7 @@ import {
   Repeat,
   Headset,
   SearchCheck,
+  Sparkles,
 } from "lucide-react";
 import nncLogo from "../../assets/nnclogo.png";
 import "./Sidebar.css";
@@ -38,12 +41,15 @@ const BOTTOM_NAV = [
   { label: "Reports",path: "/analytics",   key: "analytics",   icon: BarChart3       },
 ];
 
-const API_BASE = import.meta?.env?.VITE_API_BASE_URL || "http://localhost:5000";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 
 export default function Sidebar() {
   const nav = useNavigate();
   const location = useLocation();
   const [open, setOpen] = useState(false);
+  // desktop: shrink the sidebar to icons only, remembered on this browser
+  const [mini, setMini] = useState(() => localStorage.getItem("nnc_sb_mini") === "1");
+  const toggleMini = () => setMini(m => { localStorage.setItem("nnc_sb_mini", m ? "0" : "1"); return !m; });
   const sbContentRef  = useRef(null);
   const scrollPosRef  = useRef(0);
   const [newEnquiryCount, setNewEnquiryCount] = useState(0);
@@ -126,6 +132,7 @@ export default function Sidebar() {
         // Today's Plan (/todays-plan), Documents (/documents), Owner's Desk and the old Sales Desk are hidden; the pages still open by their address
         { label: "Dashboard",        path: "/dashboard",       moduleKey: "dashboard",         icon: <LayoutDashboard size={15} /> },
         { label: "All Leads",        path: "/lead-tracker",    moduleKey: "all-leads",         icon: <Headset size={15} />, badge: newEnquiryCount || null },
+        { label: "All Leads (New UI)", path: "/lead-tracker-new", moduleKey: "all-leads",       icon: <Sparkles size={15} /> },
         { label: "Calendar",         path: "/calendar",        moduleKey: "calendar",          icon: <CalendarDays size={15} /> },
         { label: "Quotations",       path: "/quotations",      moduleKey: "quotations",        icon: <ReceiptText size={15} /> },
       ],
@@ -187,7 +194,7 @@ export default function Sidebar() {
       {open && <div className="sbBackdrop" onClick={() => setOpen(false)} />}
 
       {/* ── Sidebar / Drawer ─────────────────────────────────── */}
-      <aside className={`sb${open ? " sb-open" : ""}`}>
+      <aside className={`sb${open ? " sb-open" : ""}${mini ? " sb-mini" : ""}`}>
 
         {/* Close button — only shown inside drawer on mobile */}
         <button className="sbMobileClose" onClick={() => setOpen(false)} aria-label="Close menu">
@@ -228,18 +235,22 @@ export default function Sidebar() {
 
         <div className="sbBottomWrap">
           <div className="sbUserCard">
-            <div className="sbUserAvatar">{initials}</div>
+            <div className="sbUserAvatar" title={`${userName} · ${userRoleLabel}`}>{initials}</div>
             <div className="sbUserInfo">
               <div className="sbUserName">{userName}</div>
               <div className="sbUserRole">{userRoleLabel}</div>
             </div>
           </div>
-          <button type="button" className="sbLogoutBtn" onClick={handleLogout}>
+          <button type="button" className="sbLogoutBtn" onClick={handleLogout} title="Logout">
             <span className="sbLogoutIcon"><LogOut size={15} /></span>
             <span>Logout</span>
           </button>
         </div>
       </aside>
+
+      <button type="button" className={`sbToggle${mini ? " mini" : ""}`} onClick={toggleMini} aria-label={mini ? "Expand the menu" : "Collapse the menu"} title={mini ? "Expand the menu" : "Collapse the menu"}>
+        {mini ? <ChevronRight size={15} /> : <ChevronLeft size={15} />}
+      </button>
 
       {/* ── Mobile bottom navigation bar ─────────────────────── */}
       <nav className="sbMobileNav">
@@ -277,7 +288,7 @@ export default function Sidebar() {
 
 function Item({ label, badge, active, onClick, icon }) {
   return (
-    <button type="button" className={`sbItem ${active ? "active" : ""}`} onClick={onClick}>
+    <button type="button" className={`sbItem ${active ? "active" : ""}`} onClick={onClick} title={label}>
       <span className="sbIconWrap">
         <span className="sbIcon">{icon}</span>
       </span>
