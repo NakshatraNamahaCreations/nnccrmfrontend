@@ -182,10 +182,15 @@ export function score(l) {
 }
 export const band = (s) => (s >= 70 ? "hot" : s >= 45 ? "warm" : "cold");
 
+// Any real work on a lead: a call, WhatsApp or note logged, a follow-up, a quotation or a meeting
+export const touched = (l) => l.fr != null || (l.quotes || []).length > 0 || (l.meets || []).length > 0
+  || (l.src === "enq" && (l.raw?.proposalComments || []).length > 0)
+  || (l.src === "lead" && ["commLogs", "notes", "momLogs", "followups"].some(k => (l.raw?.[k] || []).length > 0));
+
 const minsSince = (d) => Math.max(0, Math.round((Date.now() - new Date(d)) / 6e4));
 export function why(l) {
   const t = TODAY();
-  if (l.st === "new") return l.day === t ? [`Waiting ${fmin(minsSince(l.created))} for a first reply`, minsSince(l.created) > 15 ? "p-red" : "p-amb"] : [`Never contacted, ${-dd(l.created)} days old`, "p-red"];
+  if (l.st === "new" && !l.nf && !touched(l)) return l.day === t ? [`Waiting ${fmin(minsSince(l.created))} for a first reply`, minsSince(l.created) > 15 ? "p-red" : "p-amb"] : [`Never contacted, ${-dd(l.created)} days old`, "p-red"];
   const mt = l.meets?.find(m => ymd(m.date) === t && !m.done);
   if (mt) return [`Meeting today${mt.time ? ` at ${mt.time}` : ""}`, "p-pur"];
   if (l.st === "quoted" && dd(l.quoteDate || l.last) <= -3) return [`Quotation ${l.quoteVal ? L(l.quoteVal) : ""} sent ${-dd(l.quoteDate || l.last)} days ago`, "p-amb"];

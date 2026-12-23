@@ -28,6 +28,7 @@ import IntegrationsPage  from "./pages/Integrations/IntegrationsPage";
 import MonthlyBillingPage from "./pages/ProjectBilling/MonthlyBillingPage";
 import SalesDesk from "./pages/SalesDesk/SalesDesk";
 import LeadTracker from "./pages/LeadTracker/LeadTracker";
+import LeadTrackerV2 from "./pages/LeadTracker/LeadTrackerV2";
 import SeoTeam from "./pages/SeoTeam/SeoTeam";
 import EmployeePortal from "./pages/EmployeePortal/EmployeePortal";
 
@@ -134,6 +135,14 @@ export default function App() {
         element={
           <ProtectedRoute>
             <LeadTracker />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/lead-tracker-new"
+        element={
+          <ProtectedRoute>
+            <LeadTrackerV2 />
           </ProtectedRoute>
         }
       />

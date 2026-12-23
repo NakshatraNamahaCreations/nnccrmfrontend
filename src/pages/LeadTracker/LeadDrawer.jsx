@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { X, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import {
   STAGES, STL, isOpen, LOST_REASONS, TPL, fillTpl, tplFor, waLink, why, val,
@@ -15,6 +15,7 @@ export default function LeadDrawer({ l, tab, setTab, onClose, onOpen, owners, ac
   const [dact, setDact] = useState(ACTIONS.includes(tab) ? tab : "");
   const [busy, setBusy] = useState(false);
   const [sure, setSure] = useState(false);
+  const [delSure, setDelSure] = useState(false);
   useEffect(() => {
     const k = (e) => { if (e.key === "Escape") onClose(); };
     document.addEventListener("keydown", k);
@@ -68,6 +69,11 @@ export default function LeadDrawer({ l, tab, setTab, onClose, onOpen, owners, ac
                 : <button type="button" className="lt-btn sm" style={{ color: "var(--ok)" }} disabled={busy} title="Creates the client and project in Projects" onClick={() => setSure(true)}>Won: convert to project</button>
             )}
             {enq && l.st === "lost" && <button type="button" className="lt-btn sm" disabled={busy} onClick={() => save(() => act.reopen(l), "Lead reopened")}>Reopen</button>}
+            {act.remove && enq && !l.raw.convertedToLead && (
+              delSure
+                ? <><span className="lt-sub" style={{ alignSelf: "center" }}>Delete this lead for good?</span><button type="button" className="lt-btn sm r" disabled={busy} onClick={() => { setDelSure(false); save(() => act.remove(l), "Lead deleted"); }}>Yes, delete</button><button type="button" className="lt-btn sm" onClick={() => setDelSure(false)}>No</button></>
+                : <button type="button" className="lt-btn sm r" disabled={busy} title="Removes this enquiry and its history" onClick={() => { setSure(false); setDelSure(true); }}><Trash2 size={14} />Delete</button>
+            )}
           </div>
         </div>
         <div className="db">
