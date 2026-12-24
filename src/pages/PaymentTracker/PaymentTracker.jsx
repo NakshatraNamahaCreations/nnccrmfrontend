@@ -51,8 +51,11 @@ export default function PaymentTracker() {
   const [exporting, setExporting]   = useState(false);
   const [repOptions, setRepOptions] = useState(["All"]);
 
+  // Opened from a lead panel as /payment-tracker?lead=<project id>&q=<client name>:
+  // show just that client and open its payment history
+  const [linked] = useState(() => { const p = new URLSearchParams(window.location.search); return { lead: p.get("lead") || "", q: p.get("q") || "" }; });
   const [filters, setFilters] = useState({
-    branch: "All", stage: "All", payStatus: "All", rep: "All", q: "",
+    branch: "All", stage: "All", payStatus: "All", rep: "All", q: linked.q,
   });
 
   // ── Bank accounts ──
@@ -70,7 +73,7 @@ export default function PaymentTracker() {
   const [payModal, setPayModal]   = useState(null); // { id, name, value, advanceReceived }
   const [payForm,  setPayForm]    = useState({ amount: "", date: new Date().toISOString().slice(0,10), mode: "NEFT", account: "", transactionId: "", note: "" });
   const [paySaving, setPaySaving] = useState(false);
-  const [historyClientId, setHistoryClientId] = useState(null);
+  const [historyClientId, setHistoryClientId] = useState(linked.lead || null);
   const [ptView, setPtView] = useState("table"); // "table" | "calendar"
   const [calReload, setCalReload] = useState(0);
   const amtRef = useRef(null);

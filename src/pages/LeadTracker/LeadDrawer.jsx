@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { X, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { billingApi } from "../ProjectBilling/billingMeta";
 import {
   STAGES, STL, isOpen, LOST_REASONS, TPL, fillTpl, tplFor, waLink, why, val,
   TODAY, plusDays, fd, fdw, hm, L, inr, fmin, phF, ph10, band,
@@ -222,6 +223,7 @@ function Quotes({ l }) {
 
 function Payments({ l }) {
   const m = l.money || { total: 0, received: 0, balance: 0 };
+  const [pt, setPt] = useState(false);
   return (
     <>
       <div className="lt-kp four">
@@ -238,8 +240,63 @@ function Payments({ l }) {
           {l.lead.projectCompletionDate && <div><span>Completion date</span><b>{fd(l.lead.projectCompletionDate)}</b></div>}
         </div>
       ) : <div className="lt-empty">This enquiry is marked won but has no project yet. Use “Won: convert to project”.</div>}
-      <div className="lt-row"><Link className="lt-btn sm p" to="/leads">Open in Projects</Link><Link className="lt-btn sm" to="/payment-tracker">Payment Tracker</Link></div>
+      <div className="lt-row"><Link className="lt-btn sm p" to="/leads">Open in Projects</Link>{l.lead?._id && <button type="button" className={`lt-btn sm ${pt ? "on-o" : ""}`} aria-expanded={pt} onClick={() => setPt(x => !x)}>{pt ? "Hide payment tracker" : "Payment Tracker"}</button>}</div>
+      {pt && l.lead?._id && <PayTracker id={l.lead._id} name={l.lead.name || l.name} />}
     </>
+  );
+}
+
+// This project's payments and invoices from the Payment Tracker, shown inside the panel
+function PayTracker({ id, name }) {
+  const [d, setD] = useState(null);
+  const [err, setErr] = useState("");
+  useEffect(() => {
+    let live = true;
+    billingApi(`/payment-tracker/clients/${id}/history`)
+      .then(j => live && setD(j))
+      .catch(e => live && setErr(e.message || "Could not load payments"));
+    return () => { live = false; };
+  }, [id]);
+  if (err) return <div className="lt-empty">{err}</div>;
+  if (!d) return <div className="lt-empty">Loading payments…</div>;
+  const P = d.payments || [], I = d.invoices || [];
+  const paid = P.reduce((a, p) => a + (Number(p.amount) || 0), 0);
+  return (
+    <div style={{ marginTop: 14 }}>
+      <div className="lt-hc">
+        <div className="hh"><b>Payments received</b><span className="lt-sub">{P.length} payment{P.length === 1 ? "" : "s"} · {inr(paid)}</span></div>
+        {P.length ? (
+          <table className="lt-qt"><tbody>
+            {P.map(p => (
+              <tr key={p._id}>
+                <td>
+                  <b>{fd(p.date)}</b>{p.mode ? ` · ${p.mode}` : ""}
+                  <div className="lt-sub">{[p.account?.name || p.account?.bankName, p.transactionId && `Txn ${p.transactionId}`, p.invoiceId?.invoiceNumber && `Invoice ${p.invoiceId.invoiceNumber}`, p.remarks].filter(Boolean).join(" · ") || "No details"}</div>
+                </td>
+                <td className="r num" style={{ color: "var(--ok)", fontWeight: 600 }}>{inr(p.amount)}</td>
+              </tr>
+            ))}
+          </tbody></table>
+        ) : <div className="lt-empty">No payments recorded in the Payment Tracker yet.</div>}
+      </div>
+      <div className="lt-hc">
+        <div className="hh"><b>Invoices</b><span className="lt-sub">{I.length}</span></div>
+        {I.length ? (
+          <table className="lt-qt"><tbody>
+            {I.map(v => (
+              <tr key={v._id}>
+                <td>
+                  <b>{v.invoiceNumber || v.proformaNumber || "Invoice"}</b>
+                  <div className="lt-sub">{[v.type, v.status, v.invoiceDate && fd(v.invoiceDate), v.dueDate && `due ${fd(v.dueDate)}`].filter(Boolean).join(" · ")}</div>
+                </td>
+                <td className="r num">{inr(v.finalizedAmount || v.totalAmount || v.quotedAmount)}</td>
+              </tr>
+            ))}
+          </tbody></table>
+        ) : <div className="lt-empty">No invoices for this client yet.</div>}
+      </div>
+      <Link className="lt-btn sm" to={`/payment-tracker?lead=${id}&q=${encodeURIComponent(name || "")}`}>Open in Payment Tracker</Link>
+    </div>
   );
 }
 
